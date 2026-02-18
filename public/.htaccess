@@ -1,0 +1,16 @@
+# Root .htaccess for Hostinger Shared Hosting
+# Place this in the public_html directory
+
+RewriteEngine On
+
+# API requests -> route to api/index.php
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Static files from Next.js export -> serve directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else -> index.html (Next.js SPA routing)
+RewriteRule ^ index.html [L]
